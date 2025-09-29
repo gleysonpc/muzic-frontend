@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 export const Signup = () => {
@@ -57,10 +57,19 @@ export const Signup = () => {
           </div>
 
           <div className="flex items-center justify-between">
-            <button type="submit" className="btn bg-indigo-600 hover:bg-indigo-500 text-white w-100" disabled={loading}>
+            <button type="submit" className="btn bg-indigo-600 hover:bg-indigo-500 text-white w-100 cursor-pointer" disabled={loading}>
               {loading ? "Creating…" : "Create account"}
             </button>
           </div>
+          <p className=" text-gray-800 dark:text-gray-100 text-center ">
+            Do you have an account?
+            <Link
+              to="/signin"
+              className="font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400 px-2"
+            >
+              Sign In page
+            </Link>
+          </p>
         </form>
       </div>
     </main>
